@@ -75,7 +75,7 @@
     .progress-fill{width:0;height:100%;border-radius:inherit;background:#a88c56;transition:width .25s ease}
     .question-card{margin-top:22px}
     .question-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#8b7954;font-size:9px;font-weight:700;letter-spacing:.1em}
-    .timer{font:700 16px "Manrope",sans-serif;color:#47473d}
+    .timer{font:700 16px "Manrope",sans-serif;color:#47473d;font-variant-numeric:tabular-nums}
     .timer.urgent{color:#a44936}
     .question-text{margin:15px 0 18px;font:600 clamp(18px,2.4vw,24px)/1.4 "Manrope",sans-serif}
     .answer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -309,6 +309,7 @@
       let berkhCount = 0;
       let isRolling = false;
       let lastShagaiRoll = null;
+      let shagaiMessage = { key: "ready" };
       let activeQuestions = questions;
       let quizState = "ready";
       let questionIndex = 0;
@@ -316,14 +317,29 @@
       let answeredCount = 0;
       let timeLeft = 90;
       let timerId = null;
+      let deadline = null;
       let selectedAnswer = null;
+      let quizNewBest = false;
 
       const translate = (mn, en) => language === "mn" ? mn : en;
       const quizBestKey = "nomad-history-timed-quiz-best";
       const shagaiBestKey = "nomad-history-shagai-best";
       const readBest = (key) => {
         const score = Number.parseInt(localStorage.getItem(key) || "0", 10);
-        return Number.isFinite(score) ? score : 0;
+        return Number.isFinite(score) ? Math.max(0, score) : 0;
+      };
+
+      const renderTimer = () => {
+        quizTimer.textContent = `${String(Math.floor(timeLeft / 60)).padStart(2, "0")}:${String(timeLeft % 60).padStart(2, "0")}`;
+        quizTimer.classList.toggle("urgent", timeLeft <= 15);
+        quizTimer.setAttribute("aria-label", translate(`${timeLeft} секунд үлдсэн`, `${timeLeft} seconds remaining`));
+      };
+
+      const renderShagaiFeedback = () => {
+        const { key, uniqueSides } = shagaiMessage;
+        shagaiFeedback.textContent = key === "result"
+          ? uniqueSides === 4 ? messages[language].berkh : messages[language].throwResult(uniqueSides)
+          : messages[language][key];
       };
 
       const renderDice = (results = null, rolling = false) => {
@@ -346,9 +362,7 @@
           : messages[language].progress(answeredCount);
         progressTrack.setAttribute("aria-valuenow", String(answeredCount));
         document.querySelector("#quiz-progress").style.width = `${answeredCount * 10}%`;
-        quizTimer.textContent = `${String(Math.floor(timeLeft / 60)).padStart(2, "0")}:${String(timeLeft % 60).padStart(2, "0")}`;
-        quizTimer.classList.toggle("urgent", timeLeft <= 15);
-        quizTimer.setAttribute("aria-label", translate(`${timeLeft} секунд үлдсэн`, `${timeLeft} seconds remaining`));
+        renderTimer();
         startQuizButton.hidden = quizState === "playing";
         startQuizButton.textContent = quizState === "ready" ? translate("Сорил эхлүүлэх", "Start the quiz") : messages[language].start;
         nextQuestionButton.hidden = quizState !== "playing" || selectedAnswer === null;
@@ -356,10 +370,8 @@
         questionCard.hidden = quizState === "finished";
         quizResult.hidden = quizState !== "finished";
         if (quizState === "finished") {
-          const isNewBest = quizScore > best;
-          if (isNewBest) localStorage.setItem(quizBestKey, String(quizScore));
           const label = timeLeft > 0 ? messages[language].finished : messages[language].timeUp;
-          const bestLabel = isNewBest ? messages[language].newBest : messages[language].bestSaved;
+          const bestLabel = quizNewBest ? messages[language].newBest : messages[language].bestSaved;
           quizResult.innerHTML = `<h4>${label}</h4><p>${messages[language].scoreLabel}: <strong>${quizScore}/10</strong> · ${messages[language].timeLabel}: <strong>${timeLeft}s</strong><br>${bestLabel}: <strong>${Math.max(quizScore, best)}/10</strong></p><button class="button" type="button" id="restart-quiz">${messages[language].start}</button>`;
           quizResult.querySelector("#restart-quiz").addEventListener("click", startQuiz);
         } else if (quizState === "ready") {
@@ -386,12 +398,30 @@
       };
 
       const finishQuiz = (timedOut = false) => {
+        if (quizState !== "playing") return;
+        if (deadline !== null) timeLeft = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+        timedOut = timedOut || timeLeft === 0;
         window.clearInterval(timerId);
         timerId = null;
+        deadline = null;
         quizState = "finished";
         selectedAnswer = null;
         if (timedOut) timeLeft = 0;
+        const best = readBest(quizBestKey);
+        quizNewBest = quizScore > best;
+        if (quizNewBest) localStorage.setItem(quizBestKey, String(quizScore));
         renderQuiz();
+      };
+
+      const updateQuizTimer = () => {
+        if (quizState !== "playing" || deadline === null) return;
+        const remaining = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+        if (remaining === 0) {
+          finishQuiz(true);
+        } else if (remaining !== timeLeft) {
+          timeLeft = remaining;
+          renderTimer();
+        }
       };
 
       const startQuiz = () => {
@@ -402,6 +432,7 @@
         answeredCount = 0;
         timeLeft = 90;
         selectedAnswer = null;
+        quizNewBest = false;
         activeQuestions = shuffle(questions).map((question) => {
           const choices = shuffle(question.choices.map((choice, index) => ({ choice, correct: index === question.answer })));
           return {
@@ -410,30 +441,37 @@
             answer: choices.findIndex(({ correct }) => correct),
           };
         });
+        deadline = performance.now() + 90_000;
         renderQuiz();
         quizFeedback.textContent = messages[language].started;
         timerId = window.setInterval(() => {
-          timeLeft -= 1;
-          if (timeLeft <= 0) finishQuiz(true);
-          else renderQuiz();
-        }, 1000);
+          updateQuizTimer();
+        }, 250);
       };
 
       const selectAnswer = (answer) => {
         if (quizState !== "playing" || selectedAnswer !== null) return;
+        if (deadline === null || performance.now() >= deadline) {
+          finishQuiz(true);
+          return;
+        }
         selectedAnswer = answer;
         if (answer === activeQuestions[questionIndex].answer) quizScore += 1;
         answeredCount += 1;
         if (answeredCount === questions.length) {
-          renderQuiz();
           finishQuiz();
           return;
         }
         renderQuiz();
+        nextQuestionButton.focus();
       };
 
       const advanceQuestion = () => {
         if (selectedAnswer === null || quizState !== "playing") return;
+        if (deadline === null || performance.now() >= deadline) {
+          finishQuiz(true);
+          return;
+        }
         if (questionIndex >= activeQuestions.length - 1) {
           finishQuiz();
           return;
@@ -441,6 +479,7 @@
         questionIndex += 1;
         selectedAnswer = null;
         renderQuiz();
+        answerList.querySelector("[data-answer]")?.focus();
       };
 
       const shuffle = (items) => {
@@ -461,6 +500,7 @@
         });
         localStorage.setItem("nomad-history-language", language);
         renderDice(lastShagaiRoll);
+        renderShagaiFeedback();
         renderQuiz();
       });
 
@@ -483,7 +523,8 @@
         isRolling = true;
         rollButton.disabled = true;
         resetShagaiButton.disabled = true;
-        shagaiFeedback.textContent = messages[language].rolling;
+        shagaiMessage = { key: "rolling" };
+        renderShagaiFeedback();
         shagaiFeedback.classList.remove("bad");
         renderDice(null, true);
         window.setTimeout(() => {
@@ -499,7 +540,8 @@
           document.querySelector("#berkh-count").textContent = String(berkhCount);
           document.querySelector("#shagai-best").textContent = String(best);
           renderDice(results);
-          shagaiFeedback.textContent = isBerkh ? messages[language].berkh : messages[language].throwResult(uniqueSides);
+          shagaiMessage = isBerkh ? { key: "berkh" } : { key: "result", uniqueSides };
+          renderShagaiFeedback();
           isRolling = false;
           rollButton.disabled = false;
           resetShagaiButton.disabled = false;
@@ -513,7 +555,8 @@
         document.querySelector("#shagai-score").textContent = "0";
         document.querySelector("#berkh-count").textContent = "0";
         renderDice();
-        shagaiFeedback.textContent = messages[language].confirmReset;
+        shagaiMessage = { key: "confirmReset" };
+        renderShagaiFeedback();
       });
 
       answerList.addEventListener("click", (event) => {
@@ -522,6 +565,9 @@
       });
       startQuizButton.addEventListener("click", startQuiz);
       nextQuestionButton.addEventListener("click", advanceQuestion);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) updateQuizTimer();
+      });
       document.querySelector("#shagai-best").textContent = String(readBest(shagaiBestKey));
       renderDice();
       renderQuiz();
