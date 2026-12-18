@@ -65,15 +65,24 @@ The globe uses local texture images from `three-globe` in `public/textures/`, wi
 
 The site includes a bilingual history overview covering Xiongnu leadership, pastoralism and exchange, relations with Han China, and a short timeline from Modu Chanyu through the division recorded in 48 CE. It links the [Encyclopaedia Iranica overview](https://www.iranicaonline.org/articles/xiongnu/) and Sima Qian's [Xiongnu chapter in the *Records of the Grand Historian*](https://ctext.org/shiji/xiong-nu-lie-zhuan). The display notes that the surviving written narrative is largely from Han sources and that the confederation's territorial reach changed over time.
 
+## Mongolian history timeline
+
+The history page includes a bilingual, selective overview of major events from around 209 BCE through 2020, including the Xiongnu, Xianbei, Rouran, Turkic and Uyghur polities, Mongol Empire, Qing period, modern independence, and democratic transition. It explicitly treats these as distinct historical societies and states rather than a single uninterrupted political entity. The timeline's Xiongnu map is public domain; its Xianbei-era Battle of Canhe Slope map is by SY and licensed under CC BY-SA 4.0, with attribution on the page.
+
 ## Xiongnu video
 
 A documentary, [The First Huns: Modu Chanyu and the Xiongnu Empire](https://www.youtube.com/watch?v=cubsSWp3RYY), is embedded in the first stories card using YouTube's privacy-enhanced player. A separate 68-second, silent, captioned AI-assisted introduction is available at `public/videos/xiongnu-history.mp4`, with Mongolian captions in `public/videos/xiongnu-history.mn.vtt`.
 
 The script was prepared from Sima Qian's *Records of the Grand Historian* (Xiongnu chapter) and the [Encyclopaedia Iranica entry on the Xiongnu](https://www.iranicaonline.org/articles/xiongnu/). It distinguishes historical records from modern identity claims: a direct Xiongnu–European Hun connection remains debated.
 
+## History games
+
+The stories page includes a bilingual Four Berkh shagai game and a 10-question Mongolian history quiz with a 90-second timer. The shagai game scores distinct landing sides and awards a bonus for all four different sides; the quiz randomizes question and answer order. Personal-best scores are stored in the browser's local storage.
+
 ## Image credits
 
 - The [Xiongnu-era atlas map for 176 and 128–36 BCE](https://commons.wikimedia.org/wiki/File:The_Hsiung-nu_or_Huns_in_Central_Asia_176_and_128-36_BC.jpg) is by Albert Herrmann and Georg Westermann and is in the public domain.
+- The [Battle of Canhe Slope map](https://commons.wikimedia.org/wiki/File:Battle_of_Canhe_Slope.jpg), depicting Northern Wei and Later Yan in 395 CE, is by SY and licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - The [Modu Chanyu sculpture photograph](https://commons.wikimedia.org/wiki/File:Modu_Chanyu.jpg) is by KoizumiBS, licensed CC BY-SA 4.0.
 - No verified portraits of Laoshang or Zhizhi are known; their cards deliberately use a no-image treatment rather than invented portraits.
 - Each ruler's expandable biography links to its references and to the general Xiongnu entry in Encyclopaedia Iranica. Dates and events in the biographies are based on surviving Han-era accounts and are presented with caveats where those accounts are incomplete or politically situated.
