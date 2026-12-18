@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10130f" />
+    <meta name="theme-color" content="#080d1b" />
     <meta name="description" content="Монголын түүхийг интерактив газрын зураг, тоглоом, богино хичээлээр нээ." />
     <title>Nomad History — Өнгөрснийг нээ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,12 +14,12 @@
         color-scheme: dark;
         font-family: "DM Sans", sans-serif;
         color: #eeeae0;
-        background: #10130f;
+        background: #080d1b;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
-        --ink: #10130f;
-        --ink-soft: #171b16;
+        --ink: #080d1b;
+        --ink-soft: #101a31;
         --paper: #f1eee5;
         --sand: #d9b879;
         --muted: #77776d;
@@ -85,6 +85,41 @@
       .hero-coordinate { position: absolute; bottom: 24px; right: 1%; color: #868577; font-size: 8px; letter-spacing: .13em; }
       .hero-index { position: absolute; z-index: 3; right: 7.1%; bottom: 40px; color: #777a6e; font-size: 10px; }
       .hero-index span { color: var(--sand); }
+      .site-header { background: rgba(7,12,27,.96); }
+      .hero { min-height: 0; padding: 34px 4.5% 22px; background: #080d1b; }
+      .hero-feature-card { position: relative; isolation: isolate; width: min(100%,1440px); height: clamp(390px,43vw,560px); margin: 0 auto; overflow: hidden; border: 1px solid rgba(187,199,224,.2); border-radius: 30px; background: radial-gradient(ellipse at 82% 35%,#1a2a4b 0,#111b33 44%,#0c1327 78%); }
+      .hero-feature-card::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(90deg,#0d1429 0%,rgba(13,20,41,.98) 24%,rgba(13,20,41,.75) 47%,rgba(13,20,41,.12) 76%),linear-gradient(0deg,rgba(7,12,27,.66),transparent 34%); }
+      .hero-feature-card::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: .42; background: radial-gradient(ellipse at 70% 40%,rgba(121,147,193,.2),transparent 52%); }
+      .hero-feature-card .hero-art { position: absolute; z-index: 0; inset: 0 0 0 auto; width: 68%; height: 100%; overflow: hidden; border: 0; background: transparent; box-shadow: none; }
+      .hero-feature-card .hero-art { width: 64%; display: flex; justify-content: flex-end; background: linear-gradient(90deg,rgba(13,20,41,.25),transparent 40%); }
+      .hero-feature-card .hero-art-image { object-fit: contain; object-position: right center; filter: grayscale(.35) sepia(.35) brightness(.77) contrast(1.12); }
+      .hero-feature-card .hero-art::after { border: 0; box-shadow: none; }
+      .hero-feature-copy { position: relative; z-index: 2; display: flex; width: min(58%,680px); height: 100%; flex-direction: column; align-items: flex-start; justify-content: center; padding: 54px clamp(28px,4vw,72px); }
+      .featured-pill { display: inline-flex; align-items: center; min-height: 38px; padding: 0 20px; border: 1px solid rgba(226,218,202,.13); border-radius: 999px; background: rgba(226,218,202,.12); color: #e6ddcc; font-size: 11px; letter-spacing: .12em; }
+      .hero-feature-copy h1 { margin: 27px 0 13px; color: #f1e8d8; font: 500 clamp(42px,5.3vw,74px)/1.08 Georgia,"Times New Roman",serif; letter-spacing: -.045em; }
+      .hero-feature-copy p { max-width: 460px; margin: 0; color: #c1c4cf; font-size: clamp(15px,1.8vw,22px); line-height: 1.55; }
+      .featured-button { min-height: 54px; margin-top: 32px; padding: 0 24px; gap: 18px; border-radius: 13px; background: #e7d5b9; color: #12182a; font-size: 15px; }
+      .featured-button:hover { background: #f0e2ca; }
+      .featured-image-note { position: absolute; z-index: 2; right: 24px; bottom: 28px; color: rgba(231,221,202,.68); font-size: 8px; letter-spacing: .13em; }
+      .featured-pagination { position: absolute; z-index: 2; left: 50%; bottom: 25px; display: flex; align-items: center; gap: 13px; transform: translateX(-50%); }
+      .featured-pagination span { width: 28px; height: 8px; border-radius: 10px; background: #e7d5b9; }
+      .featured-pagination i { width: 9px; height: 9px; border: 1px solid rgba(231,221,202,.75); border-radius: 50%; }
+      .home-shortcuts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; max-width: 1440px; margin: 0 auto; padding: 0 4.5% 27px; background: #080d1b; }
+      .home-shortcut { min-height: 148px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 17px; padding: 18px 14px; border: 1px solid rgba(166,182,214,.15); border-radius: 23px; background: linear-gradient(145deg,#101a31,#0b1325); color: #e5d4b8; transition: background .2s,border-color .2s,transform .2s; }
+      .home-shortcut:hover { transform: translateY(-3px); border-color: rgba(231,213,185,.52); background: #14213b; }
+      .home-shortcut svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.35; }
+      .home-shortcut span { max-width: 190px; color: #d9dce6; font-size: 14px; line-height: 1.45; text-align: center; }
+      .home-periods { padding: 40px 4.5% 78px; background: #080d1b; color: #edf0f7; }
+      .home-periods-heading { max-width: 1240px; margin: 0 auto; align-items: center; }
+      .home-periods-heading .eyebrow { color: #a7b3cd; }
+      .home-periods-heading h2 { margin: 12px 0 0; color: #f1e8d8; font: 500 clamp(31px,4vw,46px)/1.15 Georgia,"Times New Roman",serif; letter-spacing: -.04em; }
+      .home-periods-heading .text-link { margin: 0; border-color: rgba(231,213,185,.44); color: #e7d5b9; }
+      .home-period-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; max-width: 1240px; margin: 26px auto 0; }
+      .home-period-card { min-height: 128px; display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; gap: 12px; padding: 20px; border: 1px solid rgba(166,182,214,.14); border-radius: 15px; background: #0e172b; color: #e8eaf0; text-align: left; transition: border-color .2s,background .2s,transform .2s; }
+      .home-period-card:hover { transform: translateY(-2px); border-color: rgba(231,213,185,.48); background: #131f37; }
+      .home-period-card span:first-child { grid-column: 1 / -1; color: #aeb9ce; font-size: 10px; letter-spacing: .1em; }
+      .home-period-card strong { grid-column: 1; grid-row: 2; font: 500 17px "Manrope",sans-serif; }
+      .home-period-card .period-arrow { grid-column: 2; grid-row: 2; color: #e7d5b9; }
       .section-pad { padding-left: 10.2%; padding-right: 10.2%; }
       .map-section { padding-top: 92px; padding-bottom: 96px; background: #f1eee5; color: #25271f; }
       .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
@@ -256,13 +291,35 @@
         .header-actions { gap: 13px; }
         .sign-in { display: none; }
         .mobile-menu { display: inline-flex; color: #d6d2c6; }
-        .hero { min-height: 650px; padding: 76px 24px 60px; }
-        .hero h1 { font-size: clamp(58px,15vw,78px); }
-        .hero-description { max-width: 390px; font-size: 12px; }
-        .hero-actions { max-width: 360px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-        .hero-art { width: 310px; height: 310px; right: -72px; top: 310px; opacity: .82; }
-        .hero-footnote { margin-top: 49px; }
-        .hero-index { right: 23px; bottom: 22px; }
+        .hero { min-height: 0; padding: 20px 14px 14px; }
+        .hero-feature-card { height: 450px; border-radius: 23px; }
+        .hero-feature-card::before { background: linear-gradient(90deg,rgba(13,20,41,.98) 0%,rgba(13,20,41,.79) 47%,rgba(13,20,41,.3) 100%),linear-gradient(0deg,#080d1b 0%,rgba(8,13,27,.45) 28%,transparent 68%); }
+        .hero-feature-card::after { opacity: .2; }
+        .hero-feature-card .hero-art { width: 100%; background: transparent; }
+        .hero-feature-card .hero-art-image { object-fit: cover; object-position: 64% 22%; }
+        .hero-feature-copy { width: 90%; height: auto; padding: 31px 25px; justify-content: flex-start; }
+        .featured-pill { min-height: 34px; padding: 0 16px; font-size: 9px; }
+        .hero-feature-copy h1 { margin: 25px 0 9px; font-size: clamp(39px,11vw,54px); }
+        .hero-feature-copy p { max-width: 270px; font-size: 15px; }
+        .featured-button { min-height: 48px; margin-top: 21px; padding: 0 18px; font-size: 13px; }
+        .featured-image-note { right: 13px; bottom: 15px; font-size: 6px; }
+        .featured-pagination { bottom: 18px; gap: 9px; }
+        .featured-pagination span { width: 23px; height: 7px; }
+        .featured-pagination i { width: 8px; height: 8px; }
+        .home-shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; padding: 0 14px 17px; }
+        .home-shortcut { min-height: 118px; gap: 11px; padding: 14px 9px; border-radius: 17px; }
+        .home-shortcut svg { width: 28px; height: 28px; }
+        .home-shortcut span { font-size: 11px; }
+        .home-periods { padding: 34px 22px 57px; }
+        .home-periods-heading { align-items: flex-end; gap: 12px; }
+        .home-periods-heading .eyebrow { font-size: 8px; }
+        .home-periods-heading h2 { font-size: 31px; }
+        .home-periods-heading .text-link { margin-bottom: 2px; font-size: 9px; white-space: nowrap; }
+        .home-period-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 21px; }
+        .home-period-card { min-height: 112px; gap: 9px; padding: 14px 12px; }
+        .home-period-card span { font-size: 8px; letter-spacing: .04em; }
+        .home-period-card strong { font-size: 13px; }
+        .home-period-card svg { width: 14px; }
         .section-pad { padding-left: 23px; padding-right: 23px; }
         .map-section, .leaders-section, .xiongnu-history-section, .stories-section { padding-top: 73px; padding-bottom: 76px; }
         .section-heading { align-items: flex-start; }
@@ -311,7 +368,7 @@
         .map-dialog-backdrop { padding: 8px; }
         .map-dialog { max-height: 96dvh; }
       }
-      @media (max-width: 400px) { .hero-actions { gap: 13px; } .button { padding-left: 13px; padding-right: 13px; } .button-quiet { padding-left: 0; } .section-heading h2 { font-size: 31px; } .era-badge { display: none; } .story-card { grid-template-columns: 34% 1fr; } .story-copy { padding: 14px 12px; } }
+      @media (max-width: 400px) { .home-periods { padding-left: 16px; padding-right: 16px; } .home-periods-heading h2 { font-size: 28px; } .home-periods-heading .text-link { gap: 5px; font-size: 8px; } .home-period-card { padding: 12px 10px; } .home-period-card strong { font-size: 12px; } .section-heading h2 { font-size: 31px; } .era-badge { display: none; } .story-card { grid-template-columns: 34% 1fr; } .story-copy { padding: 14px 12px; } }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
     </style>
   </head>
@@ -334,20 +391,52 @@
       </header>
 
       <section class="hero">
-        <div class="hero-glow"></div>
-        <div class="hero-content">
-          <div class="eyebrow"><span class="eyebrow-line"></span><span data-mn="ТҮҮХИЙГ ШИНЭЭР МЭДЭР" data-en="HISTORY, REIMAGINED">ТҮҮХИЙГ ШИНЭЭР МЭДЭР</span></div>
-          <h1><span data-mn="Түүхийн мөрөөр" data-en="Follow the">Түүхийн мөрөөр</span><br /><em data-mn="аял." data-en="story.">аял.</em></h1>
-          <p class="hero-description" data-mn="Монголын түүхийг үзэж, тоглож, нээ. Өнгөрсөн үеийг газрын зураг, богино кино, интерактив тоглоомоор амилуулъя." data-en="Explore Mongolian history through maps, short films, and interactive games. See the past come alive—and learn as you play.">Монголын түүхийг үзэж, тоглож, нээ. Өнгөрсөн үеийг газрын зураг, богино кино, интерактив тоглоомоор амилуулъя.</p>
-          <div class="hero-actions">
-            <button class="button" type="button" onclick="location.href='/map.html'"><span data-mn="Газрын зураг" data-en="The map">Газрын зураг</span><span aria-hidden="true">→</span></button>
-            <button class="button" type="button" onclick="location.href='/history.html'"><span data-mn="Хүннүгийн түүх" data-en="Xiongnu history">Хүннүгийн түүх</span><span aria-hidden="true">→</span></button>
-            <button class="button" type="button" onclick="location.href='/stories.html'"><span data-mn="Түүхүүд" data-en="Stories">Түүхүүд</span><span aria-hidden="true">→</span></button>
-            <button class="button" type="button" onclick="location.href='/membership.html'"><span data-mn="Эрх авах" data-en="Membership">Эрх авах</span><span aria-hidden="true">→</span></button>
+        <div class="hero-feature-card">
+          <div class="hero-content hero-feature-copy">
+            <span class="featured-pill" data-mn="ОНЦЛОХ" data-en="FEATURED">ОНЦЛОХ</span>
+            <h1 data-mn="Чингис хаан" data-en="Chinggis Khan">Чингис хаан</h1>
+            <p data-mn="Дэлхийн түүхэнд мөнхөрсөн Их хаан" data-en="The Great Khan who changed world history">Дэлхийн түүхэнд мөнхөрсөн Их хаан</p>
+            <a class="button featured-button" href="./history.html#rulers-title"><span data-mn="Дэлгэрэнгүй" data-en="Discover more">Дэлгэрэнгүй</span><span aria-hidden="true">→</span></a>
           </div>
+          <div class="hero-art" aria-hidden="true"><img class="hero-art-image" src="./images/kings/chinggis-khan.jpg" alt="" fetchpriority="high" /></div>
+          <span class="featured-image-note" data-mn="XIV ЗУУНЫ ЮАНЬ ҮЕИЙН ХӨРӨГ" data-en="YUAN-ERA PORTRAIT, 14TH CENTURY">XIV ЗУУНЫ ЮАНЬ ҮЕИЙН ХӨРӨГ</span>
+          <div class="featured-pagination" aria-hidden="true"><span></span><i></i><i></i><i></i></div>
         </div>
-        <div class="hero-art" aria-label="Монголын эртний хээ угалз, бугын дүрслэл"><img class="hero-art-image" src="./images/hero-mongol-ornament.svg" alt="Эртний хээтэй хүрээ дотор талын нүүдэлчдийн буга, нар, уулсыг алтлаг шугамаар дүрсэлсэн нь" /></div>
-        <div class="hero-index"><span>01</span> / 03</div>
+      </section>
+
+      <nav class="home-shortcuts" aria-label="Түүхийн хэсгүүд">
+        <a class="home-shortcut" href="./history.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 12 3l9 6H3Zm2 0v11m4-11v11m6-11v11m4-11v11M3 20h18M2 9h20" /></svg>
+          <span data-mn="Монгол түүх" data-en="Mongolian history">Монгол түүх</span>
+        </a>
+        <a class="home-shortcut" href="./history.html#rulers-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 14 16M19 4 5 20M3 2l4 4m10 12 4 4M21 2l-4 4M7 18l-4 4" /></svg>
+          <span data-mn="Түүхэн баатрууд" data-en="Historic leaders">Түүхэн баатрууд</span>
+        </a>
+        <a class="home-shortcut" href="./stories.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 3-3 3-3-3 3-3Zm0 8 3 3-3 3-3-3 3-3Zm0 8 3 3-3 3-3-3 3-3ZM4 10l3 3-3 3-3-3 3-3Zm16 0 3 3-3 3-3-3 3-3Z" /></svg>
+          <span data-mn="Соёл, өв уламжлал" data-en="Culture &amp; heritage">Соёл, өв уламжлал</span>
+        </a>
+        <a class="home-shortcut" href="./map.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15" /><circle cx="12" cy="10" r="2" /><path d="M12 16s-4-3-4-6a4 4 0 1 1 8 0c0 3-4 6-4 6Z" /></svg>
+          <span data-mn="Түүхэн газрууд" data-en="Historic places">Түүхэн газрууд</span>
+        </a>
+      </nav>
+
+      <section class="home-periods" aria-labelledby="home-periods-title">
+        <div class="section-heading home-periods-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span data-mn="ЦАГ ХУГАЦААНЫ АЯЛАЛ" data-en="A JOURNEY THROUGH TIME">ЦАГ ХУГАЦААНЫ АЯЛАЛ</span></div>
+            <h2 id="home-periods-title" data-mn="Түүхийн үеүд" data-en="Explore the eras">Түүхийн үеүд</h2>
+          </div>
+          <a class="text-link" href="./history.html#history-overview"><span data-mn="Бүгдийг харах" data-en="View all">Бүгдийг харах</span><span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-period-grid">
+          <a class="home-period-card" href="./history.html#history-overview"><span data-mn="МЭӨ 209 — МЭ 93" data-en="209 BCE — 93 CE">МЭӨ 209 — МЭ 93</span><strong data-mn="Хүннүгийн үе" data-en="Xiongnu era">Хүннүгийн үе</strong><span class="period-arrow" aria-hidden="true">↗</span></a>
+          <a class="home-period-card" href="./history.html#mongol-history"><span data-mn="1206 — 1368" data-en="1206 — 1368">1206 — 1368</span><strong data-mn="Их Монгол улс" data-en="Mongol Empire">Их Монгол улс</strong><span class="period-arrow" aria-hidden="true">↗</span></a>
+          <a class="home-period-card" href="./history.html#rulers-title"><span data-mn="XIV — XVII ЗУУН" data-en="14TH — 17TH CENTURIES">XIV — XVII ЗУУН</span><strong data-mn="Хаадын үе" data-en="Age of the Khans">Хаадын үе</strong><span class="period-arrow" aria-hidden="true">↗</span></a>
+          <a class="home-period-card" href="./history.html#history-overview"><span data-mn="XX — XXI ЗУУН" data-en="20TH — 21ST CENTURIES">XX — XXI ЗУУН</span><strong data-mn="Орчин үеийн Монгол" data-en="Modern Mongolia">Орчин үеийн Монгол</strong><span class="period-arrow" aria-hidden="true">↗</span></a>
+        </div>
       </section>
 
       <footer class="site-footer"><a class="brand" href="#" aria-label="Nomad History home"><span class="brand-mark"><span></span></span><span>NOMAD<span class="brand-light">HISTORY</span></span></a><p data-mn="Монголын түүхийг хүн бүрд ойртуулна." data-en="Bringing Mongolian history closer to everyone.">Монголын түүхийг хүн бүрд ойртуулна.</p><div class="footer-right"><span data-mn="Монгол хэл · English" data-en="Монгол хэл · English">Монгол хэл · English</span><span>© 2026 NOMAD HISTORY</span></div></footer>
