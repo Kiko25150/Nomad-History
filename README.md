@@ -67,7 +67,7 @@ The site includes a bilingual history overview covering Xiongnu leadership, past
 
 ## Mongolian history timeline
 
-The history page includes a bilingual, selective overview of major events from around 209 BCE through 2020, including the Xiongnu, Xianbei, Rouran, Turkic and Uyghur polities, Mongol Empire, Qing period, modern independence, and democratic transition. It explicitly treats these as distinct historical societies and states rather than a single uninterrupted political entity. The timeline's Xiongnu map is public domain; its Xianbei-era Battle of Canhe Slope map is by SY and licensed under CC BY-SA 4.0, with attribution on the page.
+The history page includes a bilingual, selective overview from Bronze Age archaeological cultures through 2024, including the Xiongnu, Xianbei, Rouran, Turkic and Uyghur polities, Khitan Liao, Mongol Empire, Yuan and Northern Yuan periods, Oirat and Dzungar history, Qing period, modern independence, and democratic transition. A separate ruler gallery features selected Chanyus, Qaghans, Khans and Bogd Khan with notes distinguishing contemporary likenesses from later or commemorative depictions. These are distinct historical societies and states, not one uninterrupted political entity or a complete list of every ruler. The timeline's Xiongnu map is public domain; its Xianbei-era Battle of Canhe Slope map is by SY and licensed under CC BY-SA 4.0, with attribution on the page.
 
 ## Xiongnu video
 
@@ -84,5 +84,9 @@ The stories page includes a bilingual Four Berkh shagai game and a 10-question M
 - The [Xiongnu-era atlas map for 176 and 128–36 BCE](https://commons.wikimedia.org/wiki/File:The_Hsiung-nu_or_Huns_in_Central_Asia_176_and_128-36_BC.jpg) is by Albert Herrmann and Georg Westermann and is in the public domain.
 - The [Battle of Canhe Slope map](https://commons.wikimedia.org/wiki/File:Battle_of_Canhe_Slope.jpg), depicting Northern Wei and Later Yan in 395 CE, is by SY and licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - The [Modu Chanyu sculpture photograph](https://commons.wikimedia.org/wiki/File:Modu_Chanyu.jpg) is by KoizumiBS, licensed CC BY-SA 4.0.
+- The [14th-century portrait depicting Chinggis Khan](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg) is an anonymous Yuan-era painting, public domain; it is identified as a later depiction, not a verified contemporary likeness.
+- The [Kublai Khan portrait](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumKhubilaiPortrait.jpg) is a posthumous Yuan-era painting attributed to Araniko, public domain.
+- The [16th-century image depicting Altan Khan](https://commons.wikimedia.org/wiki/File:Altankhan.jpg) is public domain; its artist is unknown.
+- The [Bogd Khan portrait](https://commons.wikimedia.org/wiki/File:Bogd_Khan.jpg) was painted by Marzan Sharav before 1924 and is public domain.
 - No verified portraits of Laoshang or Zhizhi are known; their cards deliberately use a no-image treatment rather than invented portraits.
 - Each ruler's expandable biography links to its references and to the general Xiongnu entry in Encyclopaedia Iranica. Dates and events in the biographies are based on surviving Han-era accounts and are presented with caveats where those accounts are incomplete or politically situated.
